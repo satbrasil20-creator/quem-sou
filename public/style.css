@@ -12,3 +12,6 @@ body{font-size:16px;overscroll-behavior-y:contain;-webkit-tap-highlight-color:tr
 @media(hover:none){.mode:hover{transform:none}}
 
 .hero{grid-template-columns:minmax(0,1fr) 120px}.hero-art{transform:scale(.36)}.hero>div:first-child{min-width:0}.hero .stats{max-width:100%}@media(max-width:360px){.hero{grid-template-columns:minmax(0,1fr) 90px}.hero-art{transform:scale(.28)}}
+
+/* v4.1 — interface enxuta durante as partidas */
+.top-status[hidden]{display:none}.top-actions{gap:7px;position:relative;flex-shrink:0}.top-status:not([hidden]){position:absolute;right:0;top:100%;z-index:2;background:var(--forest);padding:5px 8px;border-radius:6px;max-width:none;white-space:nowrap}.rules-toggle{border:1px solid #ffffff40;background:#ffffff15;color:#fff9e9;min-height:44px;border-radius:12px;padding:0 10px;font-size:12px;font-weight:800;white-space:nowrap}.game-head .eyebrow{margin:0}.reader-category{font-size:13px;line-height:1.4;color:#69541e}.reader-category strong{font-weight:900}.reader-turn .reader-card{margin:10px 0}.turn-card .progress{margin-bottom:14px}.trail-motion{font-size:11px;color:#c6d9cc;text-align:center;margin-top:8px}.trail-motion:empty{display:none}.roundline{margin-bottom:9px}@media(max-width:360px){.top-inner{padding-left:10px;padding-right:10px}.top-actions{gap:5px}.rules-toggle{padding:0 8px;font-size:11px}}
