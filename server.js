@@ -3,7 +3,7 @@ function send(res,status,obj){res.writeHead(status,{'Content-Type':'application/
 async function body(req){let data='';for await(const chunk of req){data+=chunk;if(data.length>8192)throw Error('Requisição muito grande.')}return JSON.parse(data||'{}')}
 function getRoom(c){let s=rooms.get(String(c||'').toUpperCase());if(!s)throw Error('Sala não encontrada ou expirada.');return s}
 const srv=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'http://localhost');const p=url.pathname;
-if(p==='/healthz')return send(res,200,{ok:true,cards:deck.length,duelCards:duelDeck.length,version:'5.4'});
+if(p==='/healthz')return send(res,200,{ok:true,cards:deck.length,duelCards:duelDeck.length,version:'5.5'});
 if(p==='/api/daily'&&req.method==='GET')return send(res,200,Daily.publicDay(deck));
 if(p==='/api/daily'&&req.method==='POST')return send(res,200,Daily.action(deck,await body(req)));
 if(p.startsWith('/api/')){if(req.method==='POST'){const b=await body(req);if(p==='/api/create'){if(rooms.size>=1000)throw Error('Servidor cheio.');let c;do{c=code()}while(rooms.has(c));const t=token(),s=Game.create(b.mode==='duel'?duelDeck:deck,{...b,code:c,token:t});rooms.set(c,s);return send(res,200,{token:t,state:Game.view(s,t)})}if(p==='/api/join'){const s=getRoom(b.code),t=Game.join(s,b.name,token());return send(res,200,{token:t,state:Game.view(s,t)})}if(p==='/api/action'){const s=getRoom(b.code);return send(res,200,Game.action(s,b.token,b.action||{}))}}if(req.method==='GET'&&p==='/api/state'){const s=getRoom(url.searchParams.get('code'));return send(res,200,Game.view(s,(req.headers.authorization||'').replace(/^Bearer /,'')))}return send(res,404,{error:'Rota inválida.'})}
